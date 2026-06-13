@@ -1,0 +1,17 @@
+Printer Troubleshooting Guide
+
+Printer Showing Offline Status
+
+When your printer shows as offline, Windows or macOS is unable to communicate with it. Begin by checking that the printer is powered on and that all cables (USB or ethernet) are securely connected. For wireless printers, confirm the printer is connected to the same WiFi network as your computer. On Windows, go to Control Panel > Devices and Printers, right-click your printer, and select "See what's printing." In the print queue window, click Printer in the menu bar and uncheck "Use Printer Offline." Restart the Print Spooler service by opening Services (services.msc), right-clicking Print Spooler, and selecting Restart. On macOS, go to System Preferences > Printers & Scanners, delete the printer, and re-add it. If the issue persists, restart both the printer and your computer.
+
+Paper Jam Resolution
+
+Paper jams are one of the most common printer problems. Do not force the jammed paper out, as this can damage the rollers. First, turn off the printer and unplug it. Open all access panels — front, rear, and any duplexing unit — and gently remove any visible paper by pulling slowly and evenly in the direction of paper travel. Look for small torn pieces and remove them completely, as even a small fragment can cause repeated jams. Clean the rollers with a lint-free cloth lightly dampened with water if they appear dirty or worn. After clearing the jam, reload the paper tray with the correct paper size and weight, ensuring the guides are snug but not tight. Power the printer back on and run a test print.
+
+Driver and Software Issues
+
+Outdated or corrupt printer drivers are a frequent source of printing problems including garbled output, missing colors, or complete failure to print. Go to the printer manufacturer's website and download the latest driver for your operating system. Before installing, uninstall the existing driver via Control Panel > Programs and Features (Windows) or Printers & Scanners > Remove (macOS). For Windows, you can also remove the driver package through Print Management or the "Print server properties" dialog. After installing the new driver, restart your computer and set the printer as the default device. If your printer uses a USB connection, try a different USB port and cable to rule out hardware faults.
+
+Ink and Print Quality Problems
+
+If prints appear faded, streaky, or incorrectly colored, the ink or toner cartridges may be low or the print heads may be clogged. Check ink levels through the printer's control panel or the manufacturer's software on your computer. Replace any cartridges that are low or empty. For inkjet printers, run the print head cleaning utility, which is accessible through the printer software or the control panel. Print a nozzle check pattern to verify all nozzles are firing correctly. If quality is still poor after two cleaning cycles, the print heads may need to be replaced. For laser printers, remove and gently rock the toner cartridge side to side to redistribute the toner evenly, then reinstall it.

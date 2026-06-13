@@ -1,0 +1,17 @@
+General Network Troubleshooting Guide
+
+DNS Resolution Issues
+
+DNS (Domain Name System) problems prevent your device from translating domain names like google.com into IP addresses, resulting in errors such as "DNS server not responding" or "This site can't be reached." To diagnose, open a command prompt or terminal and run: ping 8.8.8.8 — if this succeeds, your internet connection is working but DNS is the problem. Run nslookup google.com to test your current DNS server. To fix this, change your DNS server to a public resolver: set your DNS to 8.8.8.8 and 8.8.4.4 (Google) or 1.1.1.1 and 1.0.0.1 (Cloudflare) in your network adapter settings. On Windows, go to Network Connections > right-click adapter > Properties > Internet Protocol Version 4 > Use the following DNS server addresses. Flush the DNS cache by running ipconfig /flushdns (Windows) or sudo dscacheutil -flushcache (macOS) after changing DNS settings. Restart your browser or application to pick up the change.
+
+DHCP Configuration Problems
+
+DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to devices on your network. When DHCP fails, devices receive an APIPA address (169.254.x.x) and cannot communicate beyond the local subnet. To diagnose, run ipconfig /all (Windows) or ifconfig (Linux/macOS) and look at the IP address. An address starting with 169.254 confirms DHCP failure. Start by restarting the router or DHCP server. On Windows, you can force a new DHCP lease by running ipconfig /release followed by ipconfig /renew in an elevated command prompt. Check the router's DHCP settings to ensure the address pool has available leases — if the pool is exhausted, increase the pool size or reduce the lease duration. For business environments with a dedicated DHCP server, verify the DHCP service is running and the scope is active.
+
+General Connectivity Troubleshooting
+
+When a device has no internet access, use a systematic approach. Start at the physical layer: check all cables, indicator lights, and power. Move to layer 3: verify the device has a valid IP address (not 169.254.x.x or 0.0.0.0). Ping the default gateway to check LAN connectivity. Ping a public IP (8.8.8.8) to check internet routing. Ping a domain name (google.com) to check DNS. If pinging the gateway fails, the issue is between the device and the router — check the cable or WiFi connection. If pinging the public IP fails but the gateway is reachable, the issue is with the WAN link — contact your ISP. If DNS pings fail, follow the DNS troubleshooting steps above. The Windows Network Troubleshooter (right-click network icon > Troubleshoot Problems) can automate some of these steps.
+
+Network Performance and Latency
+
+High latency or packet loss degrades performance for real-time applications like video calls, gaming, and VoIP. Use traceroute (tracert on Windows) to identify where delays occur along the network path. Check for background applications consuming large amounts of bandwidth using Task Manager (Windows) or Activity Monitor (macOS) — streaming services, cloud backups, and Windows Update are common culprits. Enable QoS (Quality of Service) on your router to prioritize real-time traffic over bulk transfers. For persistent high latency to your ISP's network, contact the ISP support line and request a line quality test. Consider upgrading to a wired Ethernet connection for latency-sensitive applications, as WiFi introduces variable delays due to contention and interference.

@@ -1,0 +1,88 @@
+openapi: "3.0.3"
+info:
+  title: Video Support Platform API
+  version: "1.0.0"
+  description: |
+    REST API for the Real-Time Video Support Platform.
+    Full spec will be expanded as tasks are implemented.
+
+servers:
+  - url: http://localhost:4000
+    description: Local development
+
+paths:
+  /health:
+    get:
+      summary: Health probe
+      responses:
+        "200":
+          description: Service is healthy
+
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User created
+
+  /api/auth/login:
+    post:
+      summary: Login and receive JWT
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful, returns accessToken
+
+  /api/sessions:
+    post:
+      summary: Create a session (agent only)
+      tags: [Sessions]
+      responses:
+        "201":
+          description: Session created
+    get:
+      summary: List agent sessions (paginated)
+      tags: [Sessions]
+      responses:
+        "200":
+          description: Paginated session list
+
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, role]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        role:
+          type: string
+          enum: [agent, customer]
+        fullName:
+          type: string
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string

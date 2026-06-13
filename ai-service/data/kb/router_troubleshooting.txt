@@ -1,0 +1,17 @@
+Router Troubleshooting Guide
+
+WiFi Not Connecting
+
+If your device cannot connect to the WiFi network, start by verifying that the router's power light is solid green and the wireless indicator is active. Restart the router by unplugging the power adapter, waiting 30 seconds, and plugging it back in. After the router fully reboots (approximately 2 minutes), try reconnecting your device. Ensure you are entering the correct WiFi password — passwords are case-sensitive. If other devices can connect successfully but yours cannot, try forgetting the network on your device and reconnecting from scratch. Also check that airplane mode is disabled on your device.
+
+Slow Internet Speeds
+
+Slow speeds can result from several causes. First, run a speed test at fast.com or speedtest.net to confirm whether the problem is limited to WiFi or affects wired connections too. If wired speeds are normal but WiFi is slow, the issue is likely interference or distance. Move your device closer to the router and ensure no large obstacles (walls, appliances) are between them. Change the WiFi channel in the router admin panel (usually at 192.168.1.1 or 192.168.0.1) to a less congested channel — channels 1, 6, or 11 are preferred for 2.4 GHz. Switching to the 5 GHz band, if your router supports it, often provides faster speeds at shorter distances. If wired speeds are also slow, contact your ISP to check for line issues.
+
+IP Address Conflict
+
+An IP conflict occurs when two devices on the same network are assigned the same IP address. Symptoms include intermittent connectivity, error messages stating "IP address conflict", or total inability to access the network. To resolve this, reboot the router and all affected devices to force DHCP reassignment. If the problem persists, log into the router admin panel and review the DHCP lease table to identify duplicate assignments. You can assign a static IP to the affected device outside the DHCP range (for example, 192.168.1.200 if the DHCP range is 192.168.1.1–192.168.1.150). Alternatively, increasing the DHCP lease duration can reduce the frequency of conflicts.
+
+Router Firmware and Factory Reset
+
+Outdated firmware can cause stability issues and security vulnerabilities. Log into the router admin panel and navigate to the firmware update section. Download and install the latest firmware from the manufacturer's website if automatic updates are not enabled. If your router is behaving erratically after troubleshooting all other steps, a factory reset may be necessary. Press and hold the reset button on the back of the router for 10–30 seconds until the lights flash. Note that a factory reset erases all custom settings including your WiFi name and password, so reconfigure the router after the reset is complete.

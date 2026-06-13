@@ -1,0 +1,77 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.python-version
+venv/
+.venv/
+ENV/
+env/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Docker
+docker-compose.override.yml
+docker-compose.dev.override.yml
+*.log
+
+# Frontend build output
+dist/
+build/
+
+# Backend build output
+coverage/
+coverage-final.json
+
+# AI service cache / model files
+ai-service/__pycache__/
+ai-service/*.pyc
+
+# Database
+*.sqlite
+*.db
+*.sql
+
+# Environment variables
+.env
+.env.*
+
+# Temporary files
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# JetBrains IDE
+.idea/
+
+# Generated files
+*.generated.js
+*.generated.ts
+*.generated.tsx
+*.kiro/
