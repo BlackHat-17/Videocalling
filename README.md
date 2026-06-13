@@ -93,108 +93,52 @@ Open `.env` and set strong values for:
 - `JWT_SECRET` (min 32 characters)
 - `JWT_REFRESH_SECRET` (min 32 characters)
 - `TURN_PASSWORD`
+Steps to Start
+① One-time installs (if not already done)
+Tool	Download
+Docker Desktop	https://www.docker.com/products/docker-desktop/
+Node.js v20 LTS	https://nodejs.org/en/download/
+Ollama	https://ollama.com/download
+After Ollama installs, pull the model once:
 
-### 2. Start all services
+powershell
 
-```bash
-docker compose up -d
-```
 
-Wait for all health checks to pass (~60 seconds on first run):
+ollama pull llama3.2
+② One-time project setup (run once ever)
+powershell
 
-```bash
-docker compose ps
-```
 
-### 3. Pull Ollama models (first run — takes a few minutes)
+# Backend
+cd F:\Aditya\video-call-support\backend
+npm install
+# Frontend
+cd F:\Aditya\video-call-support\frontend
+npm install
+AI-service deps are handled automatically by the start script (uses your EDU env).
 
-```bash
-docker exec vs_ollama ollama pull llama3.2:3b
-docker exec vs_ollama ollama pull nomic-embed-text
-```
+③ Every time you want to run — just this one command
+powershell
 
-Or use the automated setup script:
 
-```bash
-bash scripts/demo-setup.sh
-```
+cd F:\Aditya\video-call-support
+.\scripts\dev-start.ps1
+This opens 4 terminal windows automatically and starts everything. Docker containers boot first, then all local services.
 
-### 4. Seed demo data
+④ Open in browser
+What	URL
+App (Frontend)	http://localhost:5173
+API	http://localhost:4000
+Signaling	http://localhost:4001
+AI Service	http://localhost:4004
+MinIO Storage UI	http://localhost:9001
+⑤ To stop
+powershell
 
-```bash
-docker compose exec api npx ts-node /app/../scripts/seed.ts
-```
 
-### 5. Open the app
-
-Navigate to **http://localhost:5173** and log in with demo credentials below.
-
----
-
-## Service URLs
-
-| Service | URL | Notes |
-|---------|-----|-------|
-| Frontend | http://localhost:5173 | React SPA |
-| API | http://localhost:4000 | REST API + health |
-| Signaling | http://localhost:4001 | Socket.IO + SFU |
-| AI Service | http://localhost:4004 | FastAPI AI Copilot |
-| MinIO Console | http://localhost:9001 | Object storage UI |
-| MinIO API | http://localhost:9000 | S3-compatible API |
-| Grafana | http://localhost:3001 | Monitoring dashboards |
-| Prometheus | http://localhost:9090 | Metrics scraper |
-| PostgreSQL | localhost:5432 | Database (internal) |
-| Redis | localhost:6379 | Cache/pubsub (internal) |
-| Ollama | http://localhost:11434 | LLM inference (internal) |
-| coturn TURN | localhost:3478 | WebRTC NAT traversal |
-
----
-
-## Demo Credentials
-
-Seed these accounts by running the seed script above.
-
-| Role | Email | Password |
-|------|-------|----------|
-| Agent | agent@test.com | Agent123! |
-| Admin | admin@test.com | Admin123! |
-| Customer | customer@test.com | Customer123! |
-
----
-
-## Seeding Demo Data
-
-```bash
-# Seed demo users (agent, admin, customer)
-docker compose exec api npx ts-node /app/../scripts/seed.ts
-
-# Pull LLM models
-docker exec vs_ollama ollama pull llama3.2:3b
-docker exec vs_ollama ollama pull nomic-embed-text
-
-# Seed knowledge base articles
-docker compose exec -T ai-service python scripts/seed_kb.py
-
-# Or run everything at once:
-bash scripts/demo-setup.sh
-```
-
----
-
-## Development Mode (hot-reload)
-
-```bash
-# Start with dev overrides (volume mounts for live reload)
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up
-
-# Or run services individually outside Docker:
-cd backend && npm run dev          # API on :4000
-cd backend && npm run dev:signaling # Signaling on :4001
-cd ai-service && uvicorn main:app --reload --port 4004
-cd frontend && npm run dev         # Vite dev server on :5173
-```
-
----
+cd F:\Aditya\video-call-support
+.\scripts\dev-stop.ps1
+Then close the 4 terminal windows (or Ctrl+C in each).
 
 ## Environment Variables
 
@@ -208,7 +152,7 @@ cd frontend && npm run dev         # Vite dev server on :5173
 | `JWT_SECRET` | _(see .env)_ | **Yes** | JWT access token secret (min 32 chars) |
 | `JWT_REFRESH_SECRET` | _(see .env)_ | **Yes** | JWT refresh token secret (min 32 chars) |
 | `GRAFANA_PASSWORD` | `admin` | No | Grafana admin password |
-| `OLLAMA_URL` | `http://ollama:11434` | No | Ollama base URL |
+| `OLLAMA_URL` | `http://localhost:11434` | No | Ollama base URL |
 | `MEDIASOUP_ANNOUNCED_IP` | `127.0.0.1` | No | Set to public IP for remote access |
 | `TURN_USERNAME` | `turnuser` | No | coturn TURN credential username |
 | `TURN_PASSWORD` | _(see .env)_ | **Yes** | coturn TURN credential password |
